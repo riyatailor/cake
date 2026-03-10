@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(270deg,#ff9a9e,#fad0c4,#fbc2eb,#a6c1ee);
+background-size:800% 800%;
+animation:bg 15s ease infinite;
+color:white;
+text-align:center;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100vh;
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+animation:fade 1s;
+padding:20px;
+}
+
+.active{
+display:flex;
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+h1{font-size:40px;margin-bottom:20px;}
+p{font-size:20px;max-width:80%;margin-bottom:20px;}
+
+button{
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:#ff4081;
+color:white;
+font-size:18px;
+cursor:pointer;
+box-shadow:0 0 15px pink;
+margin:10px;
+}
+
+button:hover{background:#ff1c68;}
+
+img{
+width:220px;
+border-radius:15px;
+margin:15px;
+box-shadow:0 0 20px white;
+}
+
+input{
+padding:10px;
+border-radius:10px;
+border:none;
+margin:10px;
+}
+
+.balloon{
+position:absolute;
+bottom:-100px;
+width:50px;
+height:70px;
+background:red;
+border-radius:50%;
+animation:float 10s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-120vh)}
+}
+
+/* inbox layout */
+
+.inbox-container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+margin-top:20px;
+}
+
+.inbox{
+background:white;
+color:black;
+padding:15px;
+border-radius:15px;
+cursor:pointer;
+width:200px;
+text-align:center;
+font-weight:bold;
+}
+
+.message{
+display:none;
+flex-direction:column;
+align-items:center;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mid">
+</audio>
+
+<div class="balloon" style="left:10%"></div>
+<div class="balloon" style="left:30%;background:yellow"></div>
+<div class="balloon" style="left:50%;background:pink"></div>
+<div class="balloon" style="left:70%;background:blue"></div>
+<div class="balloon" style="left:90%;background:green"></div>
+
+<!-- PAGE 1 -->
+<div class="slide active">
+<h1>🎂 Happy Birthday RIYA🎂</h1>
+<p>A surprise is waiting for you</p>
+<button onclick="next()">Start</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="slide">
+<h1>💖 Someone Special</h1>
+<p>This page is only for someone very special</p>
+<button onclick="next()">Continue</button>
+</div>
+
+<!-- PAGE 3 PASSWORD PAGE -->
+<div class="slide">
+<h1>🔒 Enter Secret Password</h1>
+<p>Hint: Birth Day Number 😉</p>
+<input type="password" id="pass">
+<button onclick="checkPass()">Unlock</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="slide">
+<h1>✨ Your Day</h1>
+<p>May your birthday be full of happiness and smiles.</p>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- PAGE 5 INBOX -->
+<div class="slide">
+
+<h1>📩 3 Special Messages</h1>
+<p>Open inbox one by one</p>
+
+<div class="inbox-container">
+
+<div>
+<div class="inbox" onclick="openMsg(1)">📩 Inbox 1</div>
+<div id="msg1" class="message">
+<img src="photo1.jpg">
+<p>You are an amazing person.</p>
+</div>
+</div>
+
+<div>
+<div class="inbox" onclick="openMsg(2)">📩 Inbox 2</div>
+<div id="msg2" class="message">
+<img src="photo2.jpg">
+<p>Your smile makes the world brighter.</p>
+</div>
+</div>
+
+<div>
+<div class="inbox" onclick="openMsg(3)">📩 Inbox 3</div>
+<div id="msg3" class="message">
+<img src="photo3.jpg">
+<p>May all your dreams come true.</p>
+</div>
+</div>
+
+</div>
+
+<button onclick="next()">Next</button>
+
+</div>
+
+<!-- PAGE 6 -->
+<div class="slide">
+<h1>📸 Memory</h1>
+<img src="photo4.jpg">
+<p>Beautiful memories together.</p>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- PAGE 7 -->
+<div class="slide">
+<h1>💌 Message</h1>
+<p>You are one of the best people in my life.</p>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- PAGE 8 -->
+<div class="slide">
+<h1>🎁 Surprise</h1>
+<p>One last surprise waiting...</p>
+<button onclick="next()">Reveal</button>
+</div>
+
+<!-- PAGE 9 -->
+<div class="slide">
+<h1>✨ Ready?</h1>
+<p>Click below for the final celebration</p>
+<button onclick="next()">Celebrate</button>
+</div>
+
+<!-- PAGE 10 -->
+<div class="slide">
+<h1>🎉 HAPPY BIRTHDAY RIYA 🎉</h1>
+<p>May your life be full of happiness and success.</p>
+<h2>Enjoy Your Special Day ❤️</h2>
+</div>
+
+<script>
+
+let slides=document.querySelectorAll(".slide");
+let index=0;
+
+function next(){
+slides[index].classList.remove("active");
+index++;
+if(index<slides.length){
+slides[index].classList.add("active");
+}
+}
+
+function checkPass(){
+let pass=document.getElementById("pass").value;
+if(pass=="1234"){
+next();
+}else{
+alert("Wrong Password 😜");
+}
+}
+
+function openMsg(n){
+document.getElementById("msg"+n).style.display="flex";
+}
+
+</script>
+
+</body>
+</html>
+
